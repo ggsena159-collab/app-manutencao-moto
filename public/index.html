@@ -9,19 +9,19 @@
     body {
       background: #1a1f26;
       margin: 0;
-      padding: 20px;
+      padding: 14px;
       color: #e2e8f0;
     }
     .container { max-width: 1020px; margin: 0 auto; }
-    h1 { text-align: center; color: #f1f5f9; }
-    h2 { color: #e2e8f0; margin-top: 0; }
+    h1 { text-align: center; color: #f1f5f9; font-size: 24px; }
+    h2 { color: #e2e8f0; margin-top: 0; font-size: 18px; }
     .card {
       background: #242b35;
-      padding: 20px;
+      padding: 16px;
       border-radius: 10px;
       border: 1px solid #333d4b;
       box-shadow: 0 2px 10px rgba(0,0,0,0.25);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .grid {
       display: grid;
@@ -76,7 +76,7 @@
       margin-bottom: 14px;
     }
     .topo-secao h2 { margin: 0; }
-    .busca-box { min-width: 260px; }
+    .busca-box { flex: 1 1 240px; max-width: 340px; }
     button {
       background: #3b82f6;
       color: #f8fafc;
@@ -92,19 +92,20 @@
     .btn-verde:hover { background: #115e59; }
     .btn-km {
       background: #0f766e;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 12px;
       margin-top: 0;
     }
     .btn-km:hover { background: #115e59; }
     .btn-excluir {
       background: #b91c1c;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 12px;
       margin-top: 0;
     }
     .btn-excluir:hover { background: #991b1b; }
     small { color: #94a3b8; }
+    .nowrap { white-space: nowrap; }
 
     /* Perfis de clientes em leque/acordeão */
     .perfis-lista {
@@ -137,12 +138,14 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
     }
     .perfil-meta {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
     .contador-pill {
       background: #2d3748;
@@ -151,6 +154,7 @@
       font-weight: bold;
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .seta {
       font-size: 13px;
@@ -160,7 +164,7 @@
     .perfil-card.aberto .seta { transform: rotate(90deg); }
     .perfil-corpo {
       display: none;
-      padding: 14px 16px 16px;
+      padding: 14px;
       border-top: 1px solid #333d4b;
       background: #171c23;
     }
@@ -174,9 +178,10 @@
       margin-bottom: 12px;
     }
 
+    .tabela-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 10px; border-bottom: 1px solid #2d3748; text-align: left; }
-    th { background: #202731; color: #cbd5e1; }
+    th, td { padding: 10px; border-bottom: 1px solid #2d3748; text-align: left; vertical-align: top; }
+    th { background: #202731; color: #cbd5e1; white-space: nowrap; }
     .acoes { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge {
       padding: 4px 8px;
@@ -184,11 +189,70 @@
       font-size: 12px;
       font-weight: bold;
       display: inline-block;
+      white-space: nowrap;
     }
     .atrasada { background: #451a1d; color: #fca5a5; }
     .proxima { background: #423315; color: #fcd34d; }
     .ok { background: #153827; color: #86efac; }
     .vazio { color: #94a3b8; font-size: 14px; padding: 8px 0; }
+
+    /* Layout mobile para histórico sem cortar colunas */
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .busca-box { max-width: 100%; flex-basis: 100%; }
+      .perfil-header { flex-direction: column; align-items: flex-start; }
+      .perfil-meta { justify-content: flex-start; }
+
+      .tabela-wrap { overflow-x: visible; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+
+      tbody tr {
+        background: #1c222a;
+        border: 1px solid #2d3748;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid #252f3d;
+        text-align: right;
+      }
+      td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        justify-content: flex-start;
+      }
+      td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: bold;
+        color: #94a3b8;
+        text-align: left;
+        flex: 0 0 96px;
+      }
+      td.td-servico {
+        display: block;
+        text-align: left;
+        padding-top: 0;
+      }
+      td.td-servico::before { display: none; }
+      td.td-vazio {
+        display: block;
+        text-align: center;
+        border-bottom: none;
+      }
+      td.td-vazio::before { display: none; }
+      .acoes { width: 100%; }
+      .acoes button { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body>
@@ -274,6 +338,7 @@
     </div>
   </div>
 
+  <script src="storage-offline.js"></script>
   <script>
     const formVeiculo = document.getElementById('form-veiculo');
     const formManutencao = document.getElementById('form-manutencao');
@@ -399,17 +464,17 @@
         card.className = `perfil-card ${estaAberto ? 'aberto' : ''}`;
 
         const linhasTabela = historico.length === 0
-          ? '<tr><td colspan="6" style="text-align:center;">Nenhuma manutenção registrada para este perfil.</td></tr>'
+          ? '<tr><td colspan="6" class="td-vazio">Nenhuma manutenção registrada para este perfil.</td></tr>'
           : historico.map(item => {
               const status = calcularStatus(item.kmAtual, item.proximoKm);
               return `
                 <tr>
-                  <td><strong>${item.servico}</strong><br><small>${item.observacoes || '-'}</small></td>
-                  <td>${formatarData(item.dataManutencao)}</td>
-                  <td>${formatarKm(item.kmAtual)}</td>
-                  <td><strong>${formatarKm(item.proximoKm)}</strong><br><small>+${formatarKm(item.intervaloKm)}</small></td>
-                  <td><span class="badge ${status.classe}">${status.texto}</span></td>
-                  <td>
+                  <td class="td-servico"><strong>${item.servico}</strong><br><small>${item.observacoes || '-'}</small></td>
+                  <td data-label="Feita em" class="nowrap">${formatarData(item.dataManutencao)}</td>
+                  <td data-label="KM Atual" class="nowrap">${formatarKm(item.kmAtual)}</td>
+                  <td data-label="Próxima (KM)" class="nowrap"><strong>${formatarKm(item.proximoKm)}</strong><br><small>+${formatarKm(item.intervaloKm)}</small></td>
+                  <td data-label="Status"><span class="badge ${status.classe}">${status.texto}</span></td>
+                  <td data-label="Ações">
                     <div class="acoes">
                       <button class="btn-km" onclick="atualizarKm(${item.id}, ${item.kmAtual}, ${v.id})">Atualizar KM</button>
                       <button class="btn-excluir" onclick="excluirManutencao(${item.id}, ${v.id})">Excluir</button>
@@ -439,19 +504,21 @@
                 <button type="button" class="btn-excluir" onclick="excluirVeiculo(${v.id})">Excluir perfil</button>
               </div>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Serviço</th>
-                  <th>Feita em</th>
-                  <th>KM Atual</th>
-                  <th>Próxima (KM)</th>
-                  <th>Status</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody>${linhasTabela}</tbody>
-            </table>
+            <div class="tabela-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Serviço</th>
+                    <th>Feita em</th>
+                    <th>KM Atual</th>
+                    <th>Próxima (KM)</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>${linhasTabela}</tbody>
+              </table>
+            </div>
           </div>
         `;
 
@@ -475,13 +542,9 @@
       document.getElementById('servico').focus();
     }
 
-    async function carregarDados() {
-      const [resVeiculos, resManutencoes] = await Promise.all([
-        fetch('/api/veiculos'),
-        fetch('/api/manutencoes')
-      ]);
-      veiculosCache = await resVeiculos.json();
-      manutencoesCache = await resManutencoes.json();
+    function carregarDados() {
+      veiculosCache = window.OfflineAPI.listarVeiculos();
+      manutencoesCache = window.OfflineAPI.listarManutencoes();
 
       atualizarSelectVeiculos();
       renderizarPerfis();
@@ -489,95 +552,72 @@
 
     buscaCliente.addEventListener('input', renderizarPerfis);
 
-    formVeiculo.addEventListener('submit', async (e) => {
+    formVeiculo.addEventListener('submit', (e) => {
       e.preventDefault();
-      const payload = {
-        cliente: document.getElementById('cliente').value,
-        telefone: document.getElementById('telefone').value,
-        moto: document.getElementById('moto').value,
-        placa: document.getElementById('placa').value
-      };
+      try {
+        const novo = window.OfflineAPI.criarVeiculo({
+          cliente: document.getElementById('cliente').value,
+          telefone: document.getElementById('telefone').value,
+          moto: document.getElementById('moto').value,
+          placa: document.getElementById('placa').value
+        });
 
-      const res = await fetch('/api/veiculos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) {
-        const erro = await res.json();
-        alert(erro.erro || 'Erro ao cadastrar cliente/veículo.');
-        return;
+        perfisAbertos.add(Number(novo.id));
+        formVeiculo.reset();
+        carregarDados();
+        veiculoSelect.value = String(novo.id);
+      } catch (err) {
+        alert(err.message || 'Erro ao cadastrar cliente/veículo.');
       }
-
-      const novo = await res.json();
-      perfisAbertos.add(Number(novo.id));
-      formVeiculo.reset();
-      await carregarDados();
-      veiculoSelect.value = String(novo.id);
     });
 
-    formManutencao.addEventListener('submit', async (e) => {
+    formManutencao.addEventListener('submit', (e) => {
       e.preventDefault();
       const veiculoId = Number(veiculoSelect.value);
-      const payload = {
-        veiculoId,
-        servico: document.getElementById('servico').value,
-        dataManutencao: document.getElementById('dataManutencao').value,
-        kmAtual: parseKm(kmAtualInput.value),
-        intervaloKm: parseKm(intervaloKmInput.value),
-        observacoes: document.getElementById('observacoes').value
-      };
+      try {
+        window.OfflineAPI.criarManutencao({
+          veiculoId,
+          servico: document.getElementById('servico').value,
+          dataManutencao: document.getElementById('dataManutencao').value,
+          kmAtual: parseKm(kmAtualInput.value),
+          intervaloKm: parseKm(intervaloKmInput.value),
+          observacoes: document.getElementById('observacoes').value
+        });
 
-      const res = await fetch('/api/manutencoes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) {
-        const erro = await res.json();
-        alert(erro.erro || 'Erro ao salvar manutenção.');
-        return;
+        perfisAbertos.add(veiculoId);
+        formManutencao.reset();
+        atualizarPrevia();
+        carregarDados();
+      } catch (err) {
+        alert(err.message || 'Erro ao salvar manutenção.');
       }
-
-      perfisAbertos.add(veiculoId);
-      formManutencao.reset();
-      atualizarPrevia();
-      await carregarDados();
     });
 
-    async function atualizarKm(id, kmAtual, veiculoId) {
+    function atualizarKm(id, kmAtual, veiculoId) {
       const novoKm = prompt('Informe o KM atual da moto:', formatarEspaco(kmAtual));
       if (novoKm === null) return;
 
-      const kmLimpo = parseKm(novoKm);
-      const res = await fetch(`/api/manutencoes/${id}/km`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kmAtual: kmLimpo })
-      });
-
-      if (!res.ok) {
-        alert('KM inválido.');
-        return;
+      try {
+        window.OfflineAPI.atualizarKm(id, parseKm(novoKm));
+        perfisAbertos.add(Number(veiculoId));
+        carregarDados();
+      } catch (err) {
+        alert(err.message || 'KM inválido.');
       }
-      perfisAbertos.add(Number(veiculoId));
-      await carregarDados();
     }
 
-    async function excluirManutencao(id, veiculoId) {
+    function excluirManutencao(id, veiculoId) {
       if (!confirm('Deseja excluir esta manutenção?')) return;
-      await fetch(`/api/manutencoes/${id}`, { method: 'DELETE' });
+      window.OfflineAPI.excluirManutencao(id);
       perfisAbertos.add(Number(veiculoId));
-      await carregarDados();
+      carregarDados();
     }
 
-    async function excluirVeiculo(id) {
+    function excluirVeiculo(id) {
       if (!confirm('Deseja excluir este perfil e todo o histórico de manutenções dele?')) return;
-      await fetch(`/api/veiculos/${id}`, { method: 'DELETE' });
+      window.OfflineAPI.excluirVeiculo(id);
       perfisAbertos.delete(Number(id));
-      await carregarDados();
+      carregarDados();
     }
 
     carregarDados();

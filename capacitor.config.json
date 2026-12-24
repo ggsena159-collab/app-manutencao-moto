@@ -1,0 +1,6 @@
+{
+  "appId": "com.oficina.manutencaomoto",
+  "appName": "Manutenção Moto",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}

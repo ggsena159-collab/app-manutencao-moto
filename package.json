@@ -1,9 +1,14 @@
 {
   "name": "app-manutencao-moto",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Aplicativo offline de controle de manutenção de motos",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "cap:init": "npx cap init \"Manutenção Moto\" \"com.oficina.manutencaomoto\" --web-dir=public",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -11,6 +16,9 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "express": "^5.3.0"
   }
 }
